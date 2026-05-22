@@ -1,4 +1,7 @@
 package com.stivanzin.sistemaBibiloteca.enums;
 
-public class StatusEmprestimo {
+public enum StatusEmprestimo {
+    ATIVO,
+    DEVOLVIDO,
+    ATRASADO
 }
