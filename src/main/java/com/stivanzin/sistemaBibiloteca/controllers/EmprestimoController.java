@@ -5,8 +5,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/usuario")
+@RequestMapping("/emprestimo")
 @RequiredArgsConstructor
-public class UsuarioController {
+public class EmprestimoController {
 
 }
