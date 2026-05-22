@@ -34,9 +34,9 @@ public class UsuarioController {
         return usuarioService.add(usuarioDTO);
     }
 
-    @PostMapping("/{id}")
-    public Optional<Usuario> findById(@PathVariable @Valid Long id) {
-        return usuarioService.findById(id);
+    @GetMapping("/{id}")
+    public Usuario findById(@PathVariable @Valid Long id) {
+        return usuarioService.findByIdOrThrowNotFoundException(id);
     }
 
     @DeleteMapping("/{id}")

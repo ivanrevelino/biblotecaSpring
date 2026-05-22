@@ -5,6 +5,7 @@ import com.stivanzin.sistemaBibiloteca.dto.DTOlivro.LivroPutDTO;
 import com.stivanzin.sistemaBibiloteca.mapper.LivroMapper;
 import com.stivanzin.sistemaBibiloteca.models.Livro;
 import com.stivanzin.sistemaBibiloteca.repository.LivroRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -40,5 +41,19 @@ public class LivroService {
         Livro findById = findByIdOrThrowNotFoundException(id);
         livroMapper.updateFromDTO(livroPutDTO, findById);
         return livroRepository.save(findById);
+    }
+
+    @Transactional
+    public void diminuirQuantidade(Long id) {
+        Livro livroById = findByIdOrThrowNotFoundException(id);
+        if (livroById.getAmount() <= 0) throw new RuntimeException("Livro Indisponivel");
+
+        livroById.setAmount(livroById.getAmount() - 1);
+    }
+
+    @Transactional
+    public void aumentarQuantidade(Long id) {
+        Livro livroById = findByIdOrThrowNotFoundException(id);
+        livroById.setAmount(livroById.getAmount() + 1);
     }
 }

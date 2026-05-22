@@ -27,7 +27,7 @@ public class LivroController {
         return livroService.add(livroPostDTO);
     }
 
-    @PostMapping("/{id}")
+    @GetMapping("/{id}")
     public Livro findById(@PathVariable Long id) {
         return livroService.findByIdOrThrowNotFoundException(id);
     }

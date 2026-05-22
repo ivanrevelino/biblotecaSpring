@@ -30,17 +30,18 @@ public class UsuarioService {
         return usuarioRepository.save(entity);
     }
 
-    public Optional<Usuario> findById(Long id) {
-        return usuarioRepository.findById(id);
+    public Usuario findByIdOrThrowNotFoundException(Long id) {
+        return usuarioRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuario nao foi encontrado"));
     }
 
     public void delete(Long id) {
-        Usuario userToDelete = findById(id).get();
+        Usuario userToDelete = findByIdOrThrowNotFoundException(id);
         usuarioRepository.delete(userToDelete);
     }
 
     public Usuario update(UsuarioPutDTO usuarioPutDTO) {
-        Usuario usuario = findById(usuarioPutDTO.getId()).orElseThrow(() -> new RuntimeException("Usuario nao encontrado"));
+        Usuario usuario = findByIdOrThrowNotFoundException(usuarioPutDTO.getId());
         usuarioMapper.updateFromDto(usuarioPutDTO, usuario);
         return usuarioRepository.save(usuario);
     }
